@@ -13,6 +13,7 @@ export type PlayerBrawler = {
 export type Player = {
   tag: string;
   name: string;
+  icon?: { id: number };
   expLevel: number;
   trophies: number;
   highestTrophies: number;

@@ -2,30 +2,80 @@ Official Brawl Stars artwork from Supercell FanKit
 Source: https://fankit.supercell.com/d/YvtsWV4pUQVm/game-assets
 Policy: https://supercell.com/en/fan-content-policy/
 
-Scope: only artwork used by the dashboard: eight brawler portraits and the
-default Spike character illustration. No other roster portraits, skins,
-animations, archives, or full collection were downloaded.
+The player/profile icons and Kaze illustration were supplied by the user in
+Assets 2026-11-30.zip. Every one of its 1,020 artwork files was imported
+unchanged (303,133,513 uncompressed bytes), including duplicate-name variants:
+  public/fankit/player-icons/<original filename> (1,019 files)
+  public/fankit/skins/kaze/kaze_default_001.png (1 file)
+Archive SHA-256:
+8196ea2a74b679ea8bc5a9f51a5a16b70b47f47bbcb3048edc187d68d1d9e41d
+The ZIP itself is not needed at runtime and is not copied into public/.
 
-Organization follows the source's Asset Type metadata, then brawler name:
-  brawler-portraits/{barley,colt,crow,jessie,leon,piper,shelly,spike}/
-  skins/spike/
-Stable filenames include the unique source asset ID to avoid collisions.
-Each original is downloaded through FanKit's "Download original" API,
-without resizing, transcoding, or format substitution.
+Additional portraits are original downloads through FanKit's native
+CSRF/session-protected "Download original" API. They are not resized,
+transcoded, or substituted with thumbnail/CDN renders. The eight original
+portrait URLs and the original Spike illustration URL are preserved.
+No bulk skins, pins, animations, or unrelated collections are downloaded.
 
-manifest.json records the source, retrieval time, asset IDs, source titles,
-category, brawler, local URLs, exact byte sizes, and SHA-256 checksums.
-Its brawlers lookup and spikeModel URL are consumed by the website.
+Organization follows actual Asset Type, then brawler/title for downloaded
+portraits and original filenames for imported icons. The Kaze and Spike
+illustrations are correctly categorized as Skins, not player avatars.
+The source's Player Icons category includes some legacy profile_icon names;
+both naming conventions are imported as the same actual artwork type.
 
-Re-download the same selected originals from the repository root:
+manifest.json records original byte counts and SHA-256 checksums, source
+titles/IDs where identifiable, categories, local URLs, and import provenance.
+brawlers maps official /v1/brawlers IDs to canonical portraits; old incorrect
+Jessie/Piper/Leon ID associations are corrected without changing file URLs.
+playerIcons maps in-game player.icon.id to matching imported artwork.
+icon-id-map.json contains ID metadata only, derived from the pinned game
+player_thumbnails.csv source identified and checksummed in that file.
+IDs are 28000000 plus the zero-based data-row index. Only exact export-name
+matches are accepted after normalizing profile_icon/player_icon prefixes,
+whitespace, file extensions, and archive duplicate-name suffixes. An
+unsuffixed archive original is preferred over a "(1)" duplicate for lookup.
+Unmatched icon artwork remains available locally, not given a guessed ID.
+
+To refresh portraits and rebuild the local manifest, preserve the imported
+player-icons files and Kaze illustration, configure BRAWL_STARS_API_TOKEN in
+the server environment or ignored .env, then run:
   node scripts/download-fankit.mjs
-The script enumerates only the relevant metadata-filtered catalog pages,
-selects the nine explicit IDs, and downloads only those nine originals.
-It needs no Brawl Stars API token. Temporary download/session tokens are
-not written to the manifest. Artwork remains owned by Supercell and is
-subject to Supercell's Fan Content Policy; repository code licensing does
-not grant ownership of these assets.
+Default operation imports local archive icons and reuses previously fetched
+supplemental originals. Only an explicit --download-player-icons requests
+catalog icons not already represented in the archive; archive originals
+are never duplicated or replaced by that operation.
+The token is used only for official roster metadata and is never written
+to public files. Existing originals are reused only if their byte count and
+SHA-256 match the previous manifest.
 
-Downloaded originals: 9
-Total original payload: 3,725,307 bytes
-Categories: Brawler Portraits (8), Skins (1)
+Catalog enumeration covers every page in both NEWEST and OLDEST orders,
+deduplicated by asset ID. FanKit reports 128 Brawler Portraits entries but
+exposes 123 unique image originals in either order (also observed with
+smaller pages). No folders/non-images were exposed. The other five counted
+entries have no public IDs/downloads: their exact nature (folder, hidden,
+or otherwise inaccessible entry) cannot be established from public search.
+They are not reported as downloaded, available originals, or failed files.
+The Player Icons catalog reports/exposes 1,054 available images, not folders.
+The archive's 1,019 icon originals match 1,019 distinct catalog IDs, including
+19 duplicate-name variants; its separate Kaze illustration is source ID95477,
+misclassified as Player Icons by FanKit but stored under Skins locally.
+The remaining 34 genuinely missing icons were downloaded individually as
+originals, without duplicating any archive file. The entire public Player
+Icons catalog is therefore represented locally, with Kaze categorized by
+actual artwork type rather than its erroneous source metadata.
+
+Artwork remains owned by Supercell and subject to its Fan Content Policy;
+repository code licensing does not grant ownership of these assets.
+Exact current totals, unexposed catalog counts, failed downloads, unmapped
+roster entries, and unmatched icon titles are recorded in manifest.json.
+
+Current local artwork: 1,178 originals, 341,764,823 bytes
+  Brawler Portraits: 123 (115 new downloads; 8 previously present)
+  Player Icons: 1,053 (1,019 archive originals plus 34 supplemental downloads)
+  Skins: 2 (original Spike illustration and user archive Kaze illustration)
+Official roster mappings: 111 of 111; unresolved brawlers: 0
+Player icon ID mappings: 732 unique game IDs
+Icon artwork with no exact table match: 292 files (287 archive, 5 supplemental)
+Supplemental icon download payload: 7,179,832 bytes
+Download failures/unavailable enumerated originals: 0
+Unexposed counted Brawler Portraits entries: 5 (not downloadable public files)

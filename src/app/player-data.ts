@@ -21,6 +21,12 @@ export type Player = {
   "3vs3Victories": number;
   soloVictories: number;
   duoVictories: number;
+  rankedRank?: number;
+  rankedRankName?: string;
+  rankedElo?: number;
+  highestAllTimeRankedRank?: number;
+  highestAllTimeRankedRankName?: string;
+  highestAllTimeRankedElo?: number;
   club?: { tag?: string; name?: string };
   brawlers: PlayerBrawler[];
 };
@@ -30,6 +36,15 @@ export type BattleParticipant = {
   name: string;
   brawler?: { id: number; name: string; power?: number; trophies?: number };
   brawlers?: { id: number; name: string; power?: number; trophies?: number }[];
+  bannedBrawler?: { id: number; name: string };
+  stats?: {
+    kills?: number;
+    deaths?: number;
+    damageDealt?: number;
+    healing?: number;
+    damageTaken?: number;
+    modeStat?: { type: string; value: number };
+  };
 };
 
 export type Battle = {
@@ -42,6 +57,7 @@ export type Battle = {
     rank?: number;
     trophyChange?: number;
     duration?: number;
+    starPlayer?: BattleParticipant | null;
     teams?: BattleParticipant[][];
     players?: BattleParticipant[];
   };

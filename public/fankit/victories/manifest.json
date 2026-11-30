@@ -1,0 +1,20 @@
+{
+  "source": "https://fankit.supercell.com/d/YvtsWV4pUQVm/game-assets",
+  "icons": {
+    "threeVsThree": {
+      "path": "/fankit/victories/icon_generic_challenge.png",
+      "assetId": 47807,
+      "title": "icon_generic_challenge"
+    },
+    "solo": {
+      "path": "/fankit/victories/icon_solo_challenge.png",
+      "assetId": 47810,
+      "title": "icon_solo_challenge"
+    },
+    "duo": {
+      "path": "/fankit/victories/icon_duo_challenge.png",
+      "assetId": 47806,
+      "title": "icon_duo_challenge"
+    }
+  }
+}

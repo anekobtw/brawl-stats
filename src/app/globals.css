@@ -15,6 +15,16 @@
   --color-pink: #e88dc6;
   --color-danger: #f28c8c;
   --color-ink: #171711;
-  --font-sans: var(--font-geist-sans);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
   --font-display: var(--font-nougat);
+  --font-secondary: var(--font-inter);
+}
+
+@layer base {
+  h1, h2 {
+    font-family: var(--font-nougat);
+  }
 }

@@ -10,3 +10,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Never update @README.md unless explicitely asked to do so
 - Never test the code, it should be done manually by the developer
+- Use the Brawl Stars font (Nougat) as the primary display font for prominent headings, player and brawler names, and key game stats. Use Inter as the secondary font and default body font for readability: navigation, controls, status messages, explanatory copy, and small labels or metadata (including battle details). Do not use Nougat for dense or small text.

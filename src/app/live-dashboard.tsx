@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { useState } from "react";
 import portraitAssets from "../../public/fankit/portraits/manifest.json";
+import gameModeAssets from "../../public/game-modes/manifest.json";
 import starPowerAssets from "../../public/fankit/star-powers/manifest.json";
 import equipmentAssets from "../../public/fankit/equipment/manifest.json";
 import extraGadgets from "../../public/fankit/equipment/extra-gadgets.json";
 import equipmentCatalog from "../../public/fankit/equipment/catalog.json";
 import { MapArt } from "./map-art";
+import RankedBadge from "./ranked-badge";
 import {
   battleBrawlers,
   battleDate,
@@ -20,6 +22,7 @@ import {
 const panel = "rounded-xl border border-border bg-surface";
 const button = "rounded-lg bg-accent px-4 py-2.5 text-xs font-bold text-ink transition hover:brightness-110";
 const portraitPaths: Record<string, string> = portraitAssets;
+const gameModes: Record<string, { name: string; icon: string }> = gameModeAssets;
 const starPowerPaths: Record<string, string> = starPowerAssets;
 const gadgetPaths: Record<string, string> = { ...equipmentAssets.gadgets, ...extraGadgets };
 const gearPaths: Record<string, string> = equipmentAssets.gears;
@@ -35,6 +38,11 @@ const availableEquipment: Record<string, {
 function TrophyIcon() {
   return <svg aria-hidden="true" viewBox="0 0 24 24" className="inline-block size-4 shrink-0 text-accent" fill="currentColor"><path d="M7 2h10v3h4v4a5 5 0 0 1-5 5h-.1a6 6 0 0 1-2.9 2.9V20h4v2H7v-2h4v-3.1A6 6 0 0 1 8.1 14H8a5 5 0 0 1-5-5V5h4V2Zm0 5H5v2a3 3 0 0 0 2.1 2.9A8 8 0 0 1 7 11V7Zm10 0v4c0 .3 0 .6-.1.9A3 3 0 0 0 19 9V7h-2Z" /></svg>;
 }
+
+const battleStatNumber = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+const battleDayFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+const battleTimeFormat = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
+
 
 function EquipmentStrip({ brawler }: { brawler: PlayerBrawler }) {
   const catalog = availableEquipment[brawler.id];
@@ -112,7 +120,7 @@ export default function LiveDashboard({ data, active, onNavigate }: {
   const trophyLine = trophyPoints.map((point) => `${point.x},${point.y}`).join(" ");
   const performance = player.brawlers.map((brawler) => {
     const played = battles.filter((item) => battleBrawlers(item, player.tag).some((b) => b.id === brawler.id));
-    return { brawler, played: played.length, ...recentResults(played) };
+    return { brawler, ...recentResults(played) };
   });
   const roster = [...performance].sort((a, b) => b.brawler.trophies - a.brawler.trophies);
   const togglePlan = (id: number) => setPlanned((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
@@ -145,21 +153,13 @@ export default function LiveDashboard({ data, active, onNavigate }: {
       <div className="mt-2 flex justify-between pl-14 text-[9px] text-muted"><span>{battleDate(newestBattles[newestBattles.length - 1].battleTime)?.toLocaleDateString() ?? "Earlier"}</span><span>Latest</span></div>
     </section>}
 
-    {(active === "Overview" || active === "Upgrade planner") && <section className="grid gap-5 xl:grid-cols-2">
-      <div className={`${panel} p-5`}>
-        <h2 className="text-sm font-semibold">Your account at a glance</h2>
-        <p className="mt-2 text-xs leading-6 text-muted">Official lifetime victory counts. The API does not provide lifetime losses or an all-time win rate.</p>
-        <dl className="mt-4 grid grid-cols-3 gap-3">
-          {[["3v3 victories", player["3vs3Victories"]], ["Solo victories", player.soloVictories], ["Duo victories", player.duoVictories]].map(([label, value]) => <div key={label}><dt className="text-[10px] text-muted">{label}</dt><dd className="mt-2 font-display text-2xl">{Number(value).toLocaleString()}</dd></div>)}
-        </dl>
-      </div>
-      <div className={`${panel} p-5`}>
+
+    {(active === "Overview" || active === "Upgrade planner") && <section className={`${panel} p-5`}>
         <h2 className="text-sm font-semibold">Power-level progress</h2>
         <p className="mt-3 font-display text-3xl">{power11} / {player.brawlers.length} <span className="text-base text-muted">at Power 11</span></p>
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-raised"><div className="h-full bg-accent" style={{ width: `${player.brawlers.length ? power11 / player.brawlers.length * 100 : 0}%` }} /></div>
         <p className="mt-3 text-[11px] leading-6 text-muted">Power level only, not a maxed-account percentage. Coins, power points, hypercharges and upgrade budgets are not available from the player API.</p>
         <button className="mt-3 text-xs font-semibold text-accent" onClick={() => onNavigate("Upgrade planner")}>Manage your upgrade shortlist →</button>
-      </div>
     </section>}
 
     {active === "Upgrade planner" && <section className={`${panel} p-5`}>
@@ -193,33 +193,116 @@ export default function LiveDashboard({ data, active, onNavigate }: {
 
     {(active === "Overview" || active === "Battle insights") && <section className={`${panel} p-5`}>
       <h2 className="text-sm font-semibold">Recent battle insights</h2>
-      {active === "Battle insights" && <div className="mt-5 space-y-3">
-        {performance.filter((entry) => entry.played > 0).sort((a, b) => b.played - a.played).map(({ brawler, played, rate, count }) => <div key={brawler.id} className="flex items-center gap-3 rounded-lg bg-raised/50 p-3"><PlayerPortrait brawler={brawler} size={32} /><span className="flex-1 text-xs">{brawler.name}<span className="mt-1 block text-[10px] text-muted">{played} appearances · {count} with results</span></span><span className="text-xs text-success">{rate === null ? "No result" : `${rate.toFixed(1)}% wins`}</span></div>)}
-      </div>}
       {!battles.length && <p className="mt-4 text-xs text-muted">{data.battlelogWarning ? "Battle insights are unavailable while the battle log cannot be loaded." : "No recent battles were returned for this player. Play a match and look up the player again to refresh."}</p>}
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {battles.slice(0, active === "Overview" ? 5 : undefined).map((item, index) => {
-          const owned = battleBrawlers(item, player.tag);
+      <div className="mt-4 overflow-hidden rounded-lg border border-border">
+        {newestBattles.slice(0, active === "Overview" ? 5 : undefined).map((item, index) => {
           const date = battleDate(item.battleTime);
+          const timestamp = date ? `${battleDayFormat.format(date)} · ${battleTimeFormat.format(date)}` : "Time not provided";
           const mode = item.event.mode ?? item.battle.mode;
-          return <article key={`${item.battleTime}-${index}`} className="relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-xl border border-border text-white">
-            <div className="absolute inset-0 -z-20">
-              <MapArt event={{ ...item.event, mode }} className="h-full w-full" />
-            </div>
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black/95 via-black/55 via-45% to-black/10" />
-            <div className="absolute top-3 right-3 text-[9px] text-white/85 drop-shadow-md">{date ? <time dateTime={date.toISOString()}>{date.toLocaleString()}</time> : "Time not provided"}</div>
-            <div className="flex items-end justify-between gap-3 px-4 pt-24 pb-4">
-              <div className="flex min-w-0 flex-1 items-center gap-3">
-                <div className="flex shrink-0 -space-x-2">{owned.map((b) => <span key={b.id} className="rounded-lg border-2 border-white/20"><PlayerPortrait brawler={b} size={52} /></span>)}</div>
-                <div className="min-w-0">
-                  <div className="text-[9px] font-bold uppercase tracking-[.15em] text-purple">{modeName(mode)}</div>
-                  <h3 className="mt-1.5 font-display text-xl wrap-break-word">{item.event.map ?? "Map not provided"}</h3>
-                  {!owned.length && <span className="text-[10px] text-white/75">Brawler not provided</span>}
-                </div>
+          const modeInfo = mode ? gameModes[mode] : undefined;
+          const result = item.battle.result;
+          const resultColor = result === "victory" ? "text-success" : result === "defeat" ? "text-danger" : "text-muted";
+          const outcome = result === "victory" ? "Victory" : result === "defeat" ? "Defeat" : result === "draw" ? "Draw" : typeof item.battle.rank === "number" ? `Rank #${item.battle.rank}` : "No result";
+          const change = item.battle.trophyChange;
+          const isLeagueBattle = item.battle.type === "soloRanked" || item.battle.type === "teamRanked";
+          const groups = item.battle.teams?.length
+            ? item.battle.teams.map((members, teamIndex) => ({
+                members,
+                key: `team-${teamIndex}`,
+                own: members.some((member) => member.tag === player.tag),
+                label: members.some((member) => member.tag === player.tag) ? "Your team" : `Opponent team ${teamIndex + 1}`,
+              })).sort((a, b) => Number(b.own) - Number(a.own))
+            : [{ members: item.battle.players ?? [], key: "players", own: false, label: "Players" }];
+          let headerScore: { own: number; enemy: number } | undefined;
+          const hasTeams = groups.length === 2 && groups[0].own;
+          if (mode !== "hotZone" && hasTeams && groups.every((group) => group.members.length > 0 && group.members.every((member) => typeof member.stats?.kills === "number"))) {
+            const kills = groups.map((group) => group.members.reduce((total, member) => total + member.stats!.kills!, 0));
+            headerScore = { own: kills[0], enemy: kills[1] };
+          }
+          const headerLabel = "Eliminations";
+          const ownScore = headerScore ? String(headerScore.own) : "";
+          const enemyScore = headerScore ? String(headerScore.enemy) : "";
+          return <details key={`${item.battleTime}-${index}`} className="group/battle border-b border-border bg-background last:border-b-0">
+            <summary className="relative isolate grid min-h-20 cursor-pointer list-none grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 overflow-hidden px-3 py-3 text-left transition-colors duration-150 hover:bg-raised/40 focus-visible:bg-raised/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:grid-cols-[auto_minmax(0,1fr)_minmax(5rem,0.7fr)_minmax(10rem,1fr)_auto] sm:gap-x-4 sm:px-4 [&::-webkit-details-marker]:hidden">
+              {modeInfo ? <Image src={modeInfo.icon} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" /> : <span aria-hidden="true" className="size-10" />}
+              <div className="min-w-0">
+                <h3 className="font-secondary text-sm leading-tight font-semibold sm:text-base">{modeInfo?.name ?? modeName(mode)}</h3>
+                <div className="mt-1 flex min-w-0 items-center gap-1 text-xs leading-4 text-muted"><span className="truncate font-display text-foreground/85" title={item.event.map ?? "Map not provided"}>{item.event.map ?? "Map not provided"}</span>{typeof item.battle.duration === "number" && <span className="shrink-0">· {Math.floor(item.battle.duration / 60)}:{String(item.battle.duration % 60).padStart(2, "0")}</span>}</div>
               </div>
-              {typeof item.battle.trophyChange === "number" ? <div aria-label={`${Math.abs(item.battle.trophyChange)} trophies ${item.battle.trophyChange > 0 ? "gained" : item.battle.trophyChange < 0 ? "lost" : "changed"}`} className={`inline-flex shrink-0 items-center gap-2 rounded-lg border px-2.5 py-1.5 ${item.battle.trophyChange > 0 ? "border-success/30 bg-success/15 text-success" : item.battle.trophyChange < 0 ? "border-danger/30 bg-danger/15 text-danger" : "border-white/20 bg-white/10 text-white/75"}`}><TrophyIcon /><span className="font-display text-lg leading-none">{item.battle.trophyChange > 0 ? "+" : ""}{item.battle.trophyChange}</span><span className="text-[9px] font-medium">{item.battle.trophyChange > 0 ? "gained" : item.battle.trophyChange < 0 ? "lost" : "unchanged"}</span></div> : item.battle.result === "defeat" ? <span className="text-[10px] text-white/75">Loss not reported</span> : null}
+              <div className="col-start-2 row-start-2 flex flex-wrap items-baseline gap-x-2 sm:col-start-auto sm:row-start-auto sm:block sm:text-center">
+                {headerScore && <>
+                  <div aria-label={`${headerLabel}: your team ${ownScore}, enemy team ${enemyScore}`} className="whitespace-nowrap text-base font-bold tabular-nums sm:text-xl"><span className="text-blue">{ownScore}</span><span className="px-1.5 text-muted">:</span><span className="text-danger">{enemyScore}</span></div>
+                  <span className="text-[10px] text-muted sm:mt-0.5 sm:block sm:text-xs">{headerLabel}</span>
+                </>}
+              </div>
+              <div className="col-start-3 row-span-2 row-start-1 min-w-0 text-right sm:col-start-auto sm:row-span-1 sm:row-start-auto">
+                <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-0.5">
+                  <span className={`text-[11px] font-bold uppercase sm:text-sm ${resultColor}`}>{outcome}</span>
+                  {typeof change === "number" ? <span aria-label={`${Math.abs(change)} trophies ${change > 0 ? "gained" : change < 0 ? "lost" : "unchanged"}`} className={`text-sm font-bold tabular-nums sm:text-base ${change > 0 ? "text-success" : change < 0 ? "text-danger" : "text-muted"}`}>{change > 0 ? "+" : ""}{change}</span> : <span aria-label="Trophy change not reported" className="text-sm text-muted">—</span>}
+                </div>
+                <div className="mt-1 text-[10px] text-muted sm:text-xs">{date ? <time dateTime={date.toISOString()}>{timestamp}</time> : timestamp}</div>
+              </div>
+              <span aria-hidden="true" className="hidden shrink-0 text-muted transition-transform group-open/battle:rotate-180 sm:block">⌄</span>
+            </summary>
+            <div className="border-t border-border px-3 py-4 sm:px-4">
+              <div className="grid gap-5 md:grid-cols-2">
+                {groups.map((group) => <section key={group.key} aria-label={group.label} className={`min-w-0 ${mode === "duoShowdown" ? `rounded-xl border p-2 ${group.own ? "border-blue/40 bg-blue/5" : "border-border bg-surface/40"}` : mode === "soloShowdown" ? "md:col-span-2" : ""}`}>
+                  <ul className={mode === "soloShowdown" ? "grid gap-1 sm:grid-cols-2" : "space-y-1"}>
+                    {group.members.map((member) => {
+                      const brawlers = member.brawlers ?? (member.brawler ? [member.brawler] : []);
+                      const isStarPlayer = item.battle.starPlayer?.tag === member.tag;
+                      const isSoloSelf = mode === "soloShowdown" && member.tag === player.tag;
+                      const zoneTime = member.stats?.modeStat?.type === "hotZoneTime" ? member.stats.modeStat.value : undefined;
+                      const duration = item.battle.duration;
+                      const zoneUptime = mode === "hotZone" && typeof zoneTime === "number" && Number.isFinite(zoneTime) && zoneTime >= 0 && typeof duration === "number" && duration > 0 && zoneTime <= duration
+                        ? `${(zoneTime / duration * 100).toFixed(1)}%` : "—";
+                      const kills = member.stats?.kills;
+                      const deaths = member.stats?.deaths;
+                      const kdColor = typeof kills !== "number" || typeof deaths !== "number" || kills === deaths ? "text-muted" : kills > deaths ? "text-success" : "text-danger";
+                      return <li key={member.tag} className={`flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-l-4 px-2 py-1.5 ${isSoloSelf ? "border-blue/30 border-l-blue bg-blue/10" : isStarPlayer ? "border-accent/30 border-l-accent bg-linear-to-r from-accent/15 to-accent/3" : "border-transparent"}`}>
+                        <div className="flex shrink-0 -space-x-2">
+                          {brawlers.map((brawler) => <div key={brawler.id} className="relative rounded-lg border border-border bg-surface" title={`${brawler.name}${typeof brawler.power === "number" ? ` · Power ${brawler.power}` : ""}`}>
+                            <PlayerPortrait brawler={brawler} size={40} />
+                            {typeof brawler.power === "number" && <span aria-label={`Power ${brawler.power}`} className="absolute -right-1 -bottom-1 rounded bg-purple-deep px-1 text-[10px] font-bold text-purple">{brawler.power}</span>}
+                          </div>)}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <p className="min-w-0 truncate text-sm font-semibold" title={member.name}>{member.name}{member.tag === player.tag && <span className="ml-2 font-secondary text-[10px] text-muted">You</span>}</p>
+                          </div>
+                          <p className="mt-0.5 truncate text-[11px] text-muted">{brawlers.map((brawler) => brawler.name).join(" · ") || "Brawler not reported"}</p>
+                        </div>
+                        <div className="w-14 shrink-0 space-y-1 text-right text-xs font-semibold text-accent">
+                          {brawlers.map((brawler) => <div key={brawler.id} className="flex items-center justify-end gap-1">
+                            {isLeagueBattle ? <RankedBadge tier={brawler.trophies} /> : <span className="inline-flex items-center gap-1" aria-label={`${brawler.name}: ${typeof brawler.trophies === "number" ? `${brawler.trophies} trophies` : "trophies not reported"}`}><TrophyIcon />{typeof brawler.trophies === "number" ? brawler.trophies.toLocaleString() : "—"}</span>}
+                          </div>)}
+                        </div>
+                        {member.stats && <dl className={`ml-[52px] grid w-[calc(100%-3.25rem)] gap-3 text-center font-secondary text-[11px] xl:ml-0 xl:shrink-0 ${mode === "hotZone" ? "grid-cols-5 xl:w-64" : "grid-cols-4 xl:w-56"}`}>
+                          <div><dt className="text-muted">K/D</dt><dd title="Kills / deaths; green: more kills, red: more deaths, neutral: even or incomplete" className={`font-semibold tabular-nums ${kdColor}`}>{kills ?? "—"}/{deaths ?? "—"}</dd></div>
+                          {([["Damage", member.stats.damageDealt], ["Heal", member.stats.healing], ["Taken", member.stats.damageTaken]] as const).map(([label, value]) => <div key={label}>
+                            <dt className="text-muted">{label}</dt>
+                            <dd title={typeof value === "number" ? value.toLocaleString() : "Not reported"} aria-label={`${label}: ${typeof value === "number" ? value : "not reported"}`} className="font-semibold tabular-nums">{typeof value === "number" ? battleStatNumber.format(value) : "—"}</dd>
+                          </div>)}
+                          {mode === "hotZone" && <div>
+                            <dt className="text-muted">Zone</dt>
+                            <dd aria-label={`Zone uptime: ${zoneUptime === "—" ? "not reported" : zoneUptime}`} title={zoneUptime === "—" ? "Zone time not reported" : `${zoneTime}s in zone / ${duration}s match duration; not capture percentage`} className="font-semibold tabular-nums text-blue">{zoneUptime}</dd>
+                          </div>}
+                        </dl>}
+                      </li>;
+                    })}
+                  </ul>
+                  {isLeagueBattle && group.members.some((member) => member.bannedBrawler) && <div aria-label="Banned brawlers" className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
+                    <span className="mr-1 text-[10px] font-semibold uppercase tracking-wider text-muted">Bans</span>
+                    {group.members.map((member) => member.bannedBrawler && <span key={member.tag} role="img" aria-label={`${member.bannedBrawler.name} banned by ${member.name}`} title={`${member.bannedBrawler.name} · Banned by ${member.name}`} className="relative rounded border border-danger/50">
+                      <PlayerPortrait brawler={member.bannedBrawler} size={24} />
+                      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 -rotate-45 border-t-2 border-danger" />
+                    </span>)}
+                  </div>}
+                  {!group.members.length && <p className="text-xs text-muted">Participants were not reported for this battle.</p>}
+                </section>)}
+              </div>
             </div>
-          </article>;
+          </details>;
         })}
       </div>
       {active === "Overview" && battles.length > 5 && <button className="mt-4 text-xs text-accent" onClick={() => onNavigate("Battle insights")}>View all recent battles →</button>}

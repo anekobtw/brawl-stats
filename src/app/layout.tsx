@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const nougat = localFont({
@@ -24,9 +25,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${nougat.variable} min-h-full antialiased`}
+      className={`${nougat.variable} ${inter.variable} min-h-full antialiased`}
     >
-      <body className="min-h-screen bg-background font-sans text-foreground">
+      <body className="min-h-screen bg-background font-secondary text-foreground">
         {children}
       </body>
     </html>

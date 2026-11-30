@@ -114,7 +114,7 @@ export default function PlayerNameSearch({
       {page > 0 && !results.length && <p className="text-xs text-muted">No indexed matches. This does not mean the player does not exist; try their tag.</p>}
       {results.map((player) => <button type="button" key={player.tag} disabled={busy} onClick={() => void selectPlayer(player.tag)} className="flex w-full items-center gap-3 rounded-lg border border-border p-3 text-left hover:bg-raised disabled:opacity-60">
         <ProfileAvatar player={{ name: player.name, icon: player.iconId ? { id: player.iconId } : undefined }} size={32} />
-        <span className="min-w-0 flex-1"><span className="block truncate text-xs font-semibold">{player.name}</span><span className="mt-1 block text-[10px] text-muted">{player.tag} · {player.trophies.toLocaleString()} indexed trophies</span></span>
+        <span className="min-w-0 flex-1 font-display"><span className="block truncate text-xs font-semibold">{player.name}</span><span className="mt-1 block text-[10px] text-muted">{player.tag} · {player.trophies.toLocaleString()} indexed trophies</span></span>
       </button>)}
     </div>
     {page > 0 && <div className="mt-3 flex items-center justify-between gap-2 text-xs">

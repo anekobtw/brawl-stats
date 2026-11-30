@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import LiveDashboard from "./live-dashboard";
 import type { PlayerData } from "./player-data";
 import ProfileAvatar from "./profile-avatar";
 import PlayerNameSearch from "./player-name-search";
+import victoryAssets from "../../public/fankit/victories/manifest.json";
+import RankedBadge from "./ranked-badge";
 
 type IconName =
   | "grid"
@@ -94,7 +97,7 @@ const nav: { label: string; icon: IconName }[] = [
 ];
 const panel = "rounded-xl border border-border bg-surface";
 const button =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-xs font-bold text-ink transition hover:brightness-110 active:scale-[.98]";
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 font-secondary text-xs font-bold text-ink transition hover:brightness-110 active:scale-[.98]";
 
 
 const defaultPlayerTag = "#2YCCP0RY0J";
@@ -148,7 +151,7 @@ export default function Home() {
             BRAWL<span className="text-accent">STATS</span>
           </span>
         </Link>
-        <nav className="space-y-1 px-3">
+        <nav className="space-y-1 px-3 font-secondary">
           {nav.map((item) => (
             <button
               key={item.label}
@@ -166,14 +169,14 @@ export default function Home() {
             <Icon name="bolt" className="size-4 text-accent" />
             Every upgrade counts.
           </div>
-          <p className="text-[11px] leading-5 text-muted">
+          <p className="font-secondary text-[11px] leading-5 text-muted">
             Less guessing.
             <br />
             More getting maxed.
           </p>
           <button
             onClick={() => setActive("Upgrade planner")}
-            className="mt-3 flex items-center gap-2 text-[11px] font-semibold text-accent"
+            className="mt-3 flex items-center gap-2 font-secondary text-[11px] font-semibold text-accent"
           >
             Make a plan <Icon name="arrow" className="size-3.5" />
           </button>
@@ -195,12 +198,7 @@ export default function Home() {
       </aside>
 
       <div className="lg:ml-[216px]">
-        <header className="flex h-[76px] items-center justify-between gap-4 border-b border-border px-5 md:px-8">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-muted">Your account</span>
-            <Icon name="chevron" className="size-3 text-muted" />
-            <span>{active}</span>
-          </div>
+        <header className="flex h-[76px] items-center justify-end gap-4 border-b border-border px-5 font-secondary md:px-8">
           <div className="flex items-center gap-5">
             <button
               aria-label="Find a player by name or tag"
@@ -211,13 +209,13 @@ export default function Home() {
               <span className="hidden sm:inline">Find a player by name or tag...</span>
               <kbd className="hidden rounded border border-border px-1.5 text-[10px] sm:block">#</kbd>
             </button>
-            <span className="hidden items-center gap-1.5 text-[10px] text-muted md:flex">
-              <span className={`size-1.5 rounded-full ${liveData ? "bg-success" : loadingPlayer ? "bg-accent" : "bg-danger"}`} />
-              {liveData ? "Official API data" : loadingPlayer ? "Loading official profile" : "Profile unavailable"}
-            </span>
+            {!liveData && <span className="hidden items-center gap-1.5 text-[10px] text-muted md:flex">
+              <span className={`size-1.5 rounded-full ${loadingPlayer ? "bg-accent" : "bg-danger"}`} />
+              {loadingPlayer ? "Loading official profile" : "Profile unavailable"}
+            </span>}
           </div>
         </header>
-        <nav className="flex gap-2 overflow-x-auto border-b border-border px-4 py-3 lg:hidden">
+        <nav className="flex gap-2 overflow-x-auto border-b border-border px-4 py-3 font-secondary lg:hidden">
           {nav.map((item) => (
             <button
               key={item.label}
@@ -230,14 +228,14 @@ export default function Home() {
           ))}
         </nav>
         <main className="mx-auto max-w-[1480px] px-5 py-7 md:px-8">
-          <div className="mb-6">
+          {active !== "Overview" && <div className="mb-6">
             <h1 className="font-display text-[32px] leading-tight tracking-wide">
-              {active === "Overview" ? "YOUR NEXT LEVEL STARTS HERE." : active.toUpperCase()}
+              {active.toUpperCase()}
             </h1>
-          </div>
+          </div>}
 
           {loadingPlayer && (
-            <section role="status" className={`${panel} mb-5 flex items-center gap-3 p-5`}>
+            <section role="status" className={`${panel} mb-5 flex items-center gap-3 p-5 font-secondary`}>
               <span aria-hidden="true" className="size-5 shrink-0 animate-spin rounded-full border-2 border-accent/20 border-t-accent" />
               <div>
                 <h2 className="text-sm font-semibold">Loading official player profile…</h2>
@@ -246,7 +244,7 @@ export default function Home() {
             </section>
           )}
           {lookupError && !profileOpen && (
-            <section className={`${panel} mb-5 p-5`}>
+            <section className={`${panel} mb-5 p-5 font-secondary`}>
               <h2 className="text-sm font-semibold">Could not load player</h2>
               <p role="alert" className="mt-2 text-xs leading-6 text-danger">{lookupError}</p>
               {liveData && <p className="mt-2 text-xs text-muted">Still showing {liveData.player.name} ({liveData.player.tag}).</p>}
@@ -259,7 +257,7 @@ export default function Home() {
 
           {liveData && (
             <>
-              <section className={`${panel} relative mb-5 flex flex-wrap items-center justify-between gap-5 overflow-hidden px-5 py-5`}>
+              <section className="relative mb-5 flex flex-wrap items-center justify-between gap-5 overflow-hidden px-5 py-5">
                 <div className="flex items-center gap-4">
                   <div className="relative rounded-xl border-2 border-accent/70 bg-accent/10 p-1">
                     <ProfileAvatar player={liveData.player} size={64} />
@@ -274,7 +272,28 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                <button onClick={() => setProfileOpen(true)} className="rounded-lg border border-border bg-raised px-3.5 py-2.5 text-[11px] font-semibold hover:border-muted">
+                <dl aria-label="Ranked rating" className="order-3 grid w-full grid-cols-2 gap-4 sm:order-none sm:w-auto">
+                  {([
+                    { label: "Current", rating: liveData.player.rankedElo, rank: liveData.player.rankedRank, name: liveData.player.rankedRankName },
+                    { label: "Best", rating: liveData.player.highestAllTimeRankedElo, rank: liveData.player.highestAllTimeRankedRank, name: liveData.player.highestAllTimeRankedRankName },
+                  ]).map(({ label, rating, rank, name }) => <div key={label} title={`${label === "Best" ? "All-time best" : "Current"} ranked Elo${name ? ` · ${name}` : ""}`} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2">
+                    {typeof rank === "number" && <div className="row-span-2"><RankedBadge tier={rank} /></div>}
+                    <dt className="text-[11px] text-muted">{label}</dt>
+                    <dd className="font-display text-xl leading-tight tabular-nums">{typeof rating === "number" ? rating.toLocaleString() : <span className="font-secondary text-xs text-muted">Not reported</span>}</dd>
+                  </div>)}
+                </dl>
+                <dl aria-label="Lifetime victories" className="order-4 grid w-full grid-cols-3 gap-3 sm:order-none sm:w-auto sm:gap-6">
+                  {([
+                    { label: "3v3 wins", count: liveData.player["3vs3Victories"], icon: victoryAssets.icons.threeVsThree.path },
+                    { label: "Solo wins", count: liveData.player.soloVictories, icon: victoryAssets.icons.solo.path },
+                    { label: "Duo wins", count: liveData.player.duoVictories, icon: victoryAssets.icons.duo.path },
+                  ]).map(({ label, count, icon }) => <div key={label} title={`Lifetime ${label.toLowerCase()}`} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2">
+                    <Image src={icon} alt="" width={36} height={36} className="row-span-2 size-8 object-contain sm:size-9" />
+                    <dt className="text-[11px] text-muted">{label}</dt>
+                    <dd className="font-display text-xl leading-tight tabular-nums">{count.toLocaleString()}</dd>
+                  </div>)}
+                </dl>
+                <button onClick={() => setProfileOpen(true)} className="rounded-lg border border-border bg-raised px-3.5 py-2.5 font-secondary text-[11px] font-semibold hover:border-muted">
                   Switch player <span className="ml-2 text-muted">⇄</span>
                 </button>
               </section>
@@ -291,7 +310,7 @@ export default function Home() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="player-search-title"
-            className={`${panel} relative max-h-[90vh] w-full max-w-md overflow-y-auto p-7 shadow-2xl`}
+            className={`${panel} relative max-h-[90vh] w-full max-w-md overflow-y-auto p-7 font-secondary shadow-2xl`}
             onClick={(event) => event.stopPropagation()}
             onKeyDown={(event) => { if (event.key === "Escape") setProfileOpen(false); }}
           >

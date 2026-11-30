@@ -1,0 +1,282 @@
+{
+  "5PlayerVoidBoss": {
+    "name": "5 Player Void Boss",
+    "icon": "/game-modes/48000077.png"
+  },
+  "basketBrawl": {
+    "name": "Basket Brawl",
+    "icon": "/game-modes/48000022.png"
+  },
+  "basketBrawl2v2": {
+    "name": "Basket Brawl 2v2",
+    "icon": "/game-modes/48000052.png"
+  },
+  "bigGame": {
+    "name": "Big Game",
+    "icon": "/game-modes/48000007.png"
+  },
+  "bossFight": {
+    "name": "Boss Fight",
+    "icon": "/game-modes/48000010.png"
+  },
+  "botDrop": {
+    "name": "Bot Drop",
+    "icon": "/game-modes/48000027.png"
+  },
+  "bounty": {
+    "name": "Bounty",
+    "icon": "/game-modes/48000003.png"
+  },
+  "brawlArena": {
+    "name": "Brawl Arena",
+    "icon": "/game-modes/48000048.png"
+  },
+  "brawlBall": {
+    "name": "Brawl Ball",
+    "icon": "/game-modes/48000005.png"
+  },
+  "brawlBall2v2": {
+    "name": "Brawl Ball 2v2",
+    "icon": "/game-modes/48000049.png"
+  },
+  "brawlBall5v5": {
+    "name": "Brawl Ball 5v5",
+    "icon": "/game-modes/48000032.png"
+  },
+  "brawlHockey": {
+    "name": "Brawl Hockey",
+    "icon": "/game-modes/48000045.png"
+  },
+  "brawlHockey2v2": {
+    "name": "Brawl Hockey 2v2",
+    "icon": "/game-modes/48000053.png"
+  },
+  "carryTheGift": {
+    "name": "Carry The Gift",
+    "icon": "/game-modes/48000021.png"
+  },
+  "cleaningDuty": {
+    "name": "Cleaning Duty",
+    "icon": "/game-modes/48000041.png"
+  },
+  "combatCooking": {
+    "name": "Combat Cooking",
+    "icon": "/game-modes/48000082.png"
+  },
+  "dodgebrawl": {
+    "name": "Dodgebrawl",
+    "icon": "/game-modes/48000063.png"
+  },
+  "drumRoll": {
+    "name": "Drum Roll",
+    "icon": "/game-modes/48000039.png"
+  },
+  "duels": {
+    "name": "Duels",
+    "icon": "/game-modes/48000024.png"
+  },
+  "duoMegaBoss": {
+    "name": "Duo Mega Boss",
+    "icon": "/game-modes/48000069.png"
+  },
+  "duoShowdown": {
+    "name": "Duo Showdown",
+    "icon": "/game-modes/48000009.png"
+  },
+  "foodFight": {
+    "name": "Food Fight",
+    "icon": "/game-modes/48000080.png"
+  },
+  "gemGrab": {
+    "name": "Gem Grab",
+    "icon": "/game-modes/48000000.png"
+  },
+  "gemGrab2v2": {
+    "name": "Gem Grab 2v2",
+    "icon": "/game-modes/48000046.png"
+  },
+  "gemGrab5v5": {
+    "name": "Gem Grab 5v5",
+    "icon": "/game-modes/48000033.png"
+  },
+  "godzillaCitySmash": {
+    "name": "Godzilla City Smash",
+    "icon": "/game-modes/48000036.png"
+  },
+  "heist": {
+    "name": "Heist",
+    "icon": "/game-modes/48000002.png"
+  },
+  "hide&Seek": {
+    "name": "Hide & Seek",
+    "icon": "/game-modes/48000083.png"
+  },
+  "hotZone": {
+    "name": "Hot Zone",
+    "icon": "/game-modes/48000017.png"
+  },
+  "hotZone2v2": {
+    "name": "Hot Zone 2v2",
+    "icon": "/game-modes/48000051.png"
+  },
+  "hunters": {
+    "name": "Hunters",
+    "icon": "/game-modes/48000028.png"
+  },
+  "knockout": {
+    "name": "Knockout",
+    "icon": "/game-modes/48000020.png"
+  },
+  "knockout2v2": {
+    "name": "Knockout 2v2",
+    "icon": "/game-modes/48000050.png"
+  },
+  "knockout5v5": {
+    "name": "Knockout 5v5",
+    "icon": "/game-modes/48000035.png"
+  },
+  "knockoutLimbo": {
+    "name": "Knockout Limbo",
+    "icon": "/game-modes/48000043.png"
+  },
+  "lastStand": {
+    "name": "Last Stand",
+    "icon": "/game-modes/48000029.png"
+  },
+  "loadedDuoShowdown": {
+    "name": "Loaded Duo Showdown",
+    "icon": "/game-modes/48000078.png"
+  },
+  "loadedShowdown": {
+    "name": "Loaded Showdown",
+    "icon": "/game-modes/48000072.png"
+  },
+  "loneStar": {
+    "name": "Lone Star",
+    "icon": "/game-modes/48000015.png"
+  },
+  "loveBombing": {
+    "name": "Love Bombing",
+    "icon": "/game-modes/48000068.png"
+  },
+  "mechaGuard": {
+    "name": "Mecha Guard",
+    "icon": "/game-modes/48000081.png"
+  },
+  "megaBossDuo(20Player)": {
+    "name": "Mega Boss Duo (20 Player)",
+    "icon": "/game-modes/48000084.png"
+  },
+  "paintBrawl": {
+    "name": "Paint Brawl",
+    "icon": "/game-modes/48000037.png"
+  },
+  "payload": {
+    "name": "Payload",
+    "icon": "/game-modes/48000026.png"
+  },
+  "presentPlunder": {
+    "name": "Present Plunder",
+    "icon": "/game-modes/48000016.png"
+  },
+  "roboRumble": {
+    "name": "Robo Rumble",
+    "icon": "/game-modes/48000008.png"
+  },
+  "safeBlast": {
+    "name": "Safe Blast",
+    "icon": "/game-modes/48000070.png"
+  },
+  "samuraiSmash": {
+    "name": "Samurai Smash",
+    "icon": "/game-modes/48000060.png"
+  },
+  "shadowSmash": {
+    "name": "Shadow Smash",
+    "icon": "/game-modes/48000073.png"
+  },
+  "soloShowdown": {
+    "name": "Solo Showdown",
+    "icon": "/game-modes/48000006.png"
+  },
+  "soloShowdownLimbo": {
+    "name": "Solo Showdown Limbo",
+    "icon": "/game-modes/48000042.png"
+  },
+  "soulCollector": {
+    "name": "Soul Collector",
+    "icon": "/game-modes/48000040.png"
+  },
+  "specialDelivery": {
+    "name": "Special Delivery",
+    "icon": "/game-modes/48000047.png"
+  },
+  "specialDelivery2v2": {
+    "name": "Special Delivery 2v2",
+    "icon": "/game-modes/48000054.png"
+  },
+  "spiritWars": {
+    "name": "Spirit Wars",
+    "icon": "/game-modes/48000011.png"
+  },
+  "subwayRun": {
+    "name": "Subway Run",
+    "icon": "/game-modes/48000064.png"
+  },
+  "superBall": {
+    "name": "Super Ball",
+    "icon": "/game-modes/48000076.png"
+  },
+  "superCityRampage": {
+    "name": "Super City Rampage",
+    "icon": "/game-modes/48000018.png"
+  },
+  "superHockey": {
+    "name": "Super Hockey",
+    "icon": "/game-modes/48000079.png"
+  },
+  "takedown": {
+    "name": "Takedown",
+    "icon": "/game-modes/48000014.png"
+  },
+  "tokenRun": {
+    "name": "Token Run",
+    "icon": "/game-modes/48000055.png"
+  },
+  "treasureHunt": {
+    "name": "Treasure Hunt",
+    "icon": "/game-modes/48000056.png"
+  },
+  "trioGemGrab": {
+    "name": "Trio Gem Grab",
+    "icon": "/game-modes/48000065.png"
+  },
+  "trioShowdown": {
+    "name": "Trio Showdown",
+    "icon": "/game-modes/48000038.png"
+  },
+  "trioWipeout": {
+    "name": "Trio Wipeout",
+    "icon": "/game-modes/48000066.png"
+  },
+  "trophyEscape": {
+    "name": "Trophy Escape",
+    "icon": "/game-modes/48000034.png"
+  },
+  "vipHunt": {
+    "name": "Vip Hunt",
+    "icon": "/game-modes/48000058.png"
+  },
+  "volleyBrawl": {
+    "name": "Volley Brawl",
+    "icon": "/game-modes/48000023.png"
+  },
+  "wipeout": {
+    "name": "Wipeout",
+    "icon": "/game-modes/48000025.png"
+  },
+  "wipeout5v5": {
+    "name": "Wipeout 5v5",
+    "icon": "/game-modes/48000031.png"
+  }
+}

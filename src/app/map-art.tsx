@@ -10,6 +10,8 @@ const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "
 const assetsById = new Map<number, MapArtwork>(mapAssets.assets.map((asset) => [asset.id, asset]));
 const mapsById = new Map(mapAssets.maps.map((map) => [map.id, map]));
 const mapsByName = new Map<string, (typeof mapAssets.maps)[number][]>();
+const modeAssets: Record<string, number> = mapAssets.modeAssets;
+type ResolvedMapArtwork = MapArtwork & { scope: "environment" | "mode" | "general" };
 for (const map of mapAssets.maps) {
   const key = normalize(map.title);
   const matches = mapsByName.get(key);
@@ -30,10 +32,16 @@ function resolveMap(event: MapEvent) {
   return candidates.every((map) => map.assetId === candidates[0].assetId) ? candidates[0] : undefined;
 }
 
-/** Resolves environment artwork, never an event-specific tactical map layout. */
-export function resolveMapArt(event: MapEvent): MapArtwork | undefined {
+/** Returns local FanKit artwork with an explicit environment, mode or general scope. */
+export function resolveMapArt(event: MapEvent): ResolvedMapArtwork | undefined {
   const map = resolveMap(event);
-  return map?.assetId ? assetsById.get(map.assetId) : undefined;
+  const environment = map?.assetId ? assetsById.get(map.assetId) : undefined;
+  if (environment?.renderPath) return { ...environment, scope: "environment" };
+  const mode = modeAssets[normalize(event.mode ?? map?.mode ?? "")];
+  const modeArtwork = mode ? assetsById.get(mode) : undefined;
+  if (modeArtwork?.renderPath) return { ...modeArtwork, scope: "mode" };
+  const general = assetsById.get(mapAssets.fallbackAssetId);
+  return general?.renderPath ? { ...general, scope: "general" } : undefined;
 }
 
 const modeColors: Record<string, string> = {
@@ -49,12 +57,13 @@ export function MapArt({ event, className = "" }: { event: MapEvent; className?:
   const source = artwork?.renderPath;
   const visible = source && failedSource !== source;
   const color = modeColors[normalize(event.mode ?? "")] ?? "#8cb9cf";
+  const artworkLabel = artwork?.scope === "environment" ? "Environment artwork" : artwork?.scope === "mode" ? "Game-mode artwork" : "Brawl Stars artwork";
 
   return <div className={`relative isolate min-h-24 overflow-hidden bg-[#111b24] ${className}`}>
     <div aria-hidden="true" className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 20% 0%, ${color}35, transparent 70%), linear-gradient(135deg, #17232b, #0c131b)` }} />
     {visible ? <Image
       src={source}
-      alt={`${event.map ?? "Map"} environment artwork from Supercell FanKit, not a map layout`}
+      alt={`${artwork?.scope === "environment" ? event.map ?? "Map" : artwork?.scope === "mode" ? event.mode ?? "Game mode" : "Brawl Stars"} decorative artwork from Supercell FanKit, not a map layout`}
       fill
       sizes="(min-width: 1280px) 40vw, (min-width: 768px) 50vw, 100vw"
       onError={() => setFailedSource(source)}
@@ -68,7 +77,7 @@ export function MapArt({ event, className = "" }: { event: MapEvent; className?:
     <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
     <div className="absolute inset-x-3 bottom-3 flex items-center gap-2 text-[9px] font-medium tracking-wide text-white/90">
       <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: color }} />
-      {visible ? "Environment artwork · not map layout" : "Artwork unavailable"}
+      {visible ? `${artworkLabel} · not map layout` : "Artwork unavailable"}
     </div>
   </div>;
 }

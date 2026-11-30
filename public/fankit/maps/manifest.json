@@ -1,13 +1,13 @@
 {
   "source": "https://fankit.supercell.com/d/YvtsWV4pUQVm/game-assets",
   "category": "Maps & Banners",
-  "generatedAt": "2026-11-30T01:09:14.622Z",
+  "generatedAt": "2026-11-30T05:02:34.454Z",
   "provenance": {
     "artwork": "Supercell FanKit original exports; never substituted with CDN map renders.",
     "previews": "Browser previews for Photoshop originals are derived locally from the embedded merged image; the unmodified originals are also retained with independent checksums.",
     "metadataSource": "https://api.brawlapi.com/v1/maps",
     "metadataUse": "Official event ID, map name, mode and environment association only; BrawlAPI artwork is not downloaded.",
-    "limitation": "The FanKit category provides environment/event/season banners and arena illustrations, not named tactical map layouts. Environment artwork is decorative and must not be presented as the exact map layout. Unmatched maps have no image.",
+    "limitation": "The FanKit category provides environment/event/season banners and arena illustrations, not named tactical map layouts. Unmatched environments use explicitly labeled mode artwork or general Brawl Stars artwork, never an invented map-environment association.",
     "fanContentPolicy": "https://supercell.com/en/fan-content-policy/"
   },
   "catalog": {
@@ -49,13 +49,18 @@
     ],
     "enumerated": 122,
     "reportedTotal": 122,
-    "unexposedEntries": 0
+    "unexposedEntries": 0,
+    "importedArchive": {
+      "filename": "Assets 2026-11-30(6).zip",
+      "files": 122,
+      "sha256": "575dd0aab253e078307938b5d5133bc3c2eedeb76dcea9f2aea70618d69c8890"
+    }
   },
   "totals": {
     "originals": 122,
     "bytes": 184799811,
     "metadataMaps": 1300,
-    "matchedMaps": 1057,
+    "matchedMaps": 1135,
     "unavailable": 0
   },
   "assets": [
@@ -1953,6 +1958,18 @@
       "evidence": "Original explicitly displays the Brawlywood sign."
     },
     {
+      "hash": "event_brawlball_arena_banner",
+      "assetId": 58071,
+      "title": "banner_map_16",
+      "evidence": "Original depicts the soccer stadium used by Brawl Ball arena environments."
+    },
+    {
+      "hash": "event_basketball_banner",
+      "assetId": 58041,
+      "title": "banner_basketball",
+      "evidence": "Original depicts the rooftop basketball court."
+    },
+    {
       "hash": "event_hub_banner",
       "assetId": 58053,
       "title": "banner_hub",
@@ -1983,6 +2000,46 @@
       "evidence": "Exact named FanKit environment banner."
     }
   ],
+  "modeAssets": {
+    "gemgrab": 58059,
+    "gemgrab2v2": 58059,
+    "gemgrab5v5": 58059,
+    "brawlball": 58071,
+    "brawlball2v2": 58071,
+    "brawlball5v5": 58071,
+    "showdown": 58057,
+    "soloshowdown": 58057,
+    "duoshowdown": 58057,
+    "trioshowdown": 58057,
+    "loadedshowdown": 58057,
+    "loadedduoshowdown": 58057,
+    "basketball": 58041,
+    "basketbrawl": 58041,
+    "basketbrawl2v2": 58041,
+    "knockout": 58054,
+    "knockout2v2": 58054,
+    "knockout5v5": 58054,
+    "knockoutlimbo": 58054,
+    "brawlhockey": 90350,
+    "brawlhockey2v2": 90350,
+    "volleybrawl": 58093,
+    "wipeout": 58094,
+    "deathmatch": 58094,
+    "wipeout5v5": 58094,
+    "deathmatch5v5": 58094,
+    "payload": 58082,
+    "botdrop": 58044,
+    "laststand": 58055,
+    "trophyescape": 67959,
+    "trophythieves": 58092,
+    "drumroll": 74737,
+    "brawlarena": 95506,
+    "battlearena": 95506,
+    "bossfight": 95504,
+    "megaboss": 95504,
+    "megabossfight": 95504
+  },
+  "fallbackAssetId": 58053,
   "maps": [
     {
       "id": 15000000,
@@ -2182,7 +2239,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000026,
@@ -2190,7 +2247,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000027,
@@ -2382,7 +2439,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000051,
@@ -2718,7 +2775,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000093,
@@ -2926,7 +2983,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000119,
@@ -3030,7 +3087,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000133,
@@ -3126,7 +3183,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000145,
@@ -3862,7 +3919,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000237,
@@ -3870,7 +3927,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000238,
@@ -3878,7 +3935,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000239,
@@ -3886,7 +3943,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000240,
@@ -3894,7 +3951,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000241,
@@ -3902,7 +3959,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000242,
@@ -3910,7 +3967,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000243,
@@ -3990,7 +4047,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000253,
@@ -4006,7 +4063,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000255,
@@ -4022,7 +4079,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000257,
@@ -4694,7 +4751,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000341,
@@ -4942,7 +4999,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000378,
@@ -4950,7 +5007,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000379,
@@ -4958,7 +5015,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000380,
@@ -4966,7 +5023,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000381,
@@ -4974,7 +5031,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000382,
@@ -4982,7 +5039,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000383,
@@ -4990,7 +5047,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000384,
@@ -4998,7 +5055,7 @@
       "mode": "Basket Brawl",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000385,
@@ -5006,7 +5063,7 @@
       "mode": "Basket Brawl",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000386,
@@ -5014,7 +5071,7 @@
       "mode": "Basket Brawl",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000387,
@@ -5022,7 +5079,7 @@
       "mode": "Basket Brawl",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000388,
@@ -5030,7 +5087,7 @@
       "mode": "Basket Brawl",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000389,
@@ -5038,7 +5095,7 @@
       "mode": "Basket Brawl",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000390,
@@ -5046,7 +5103,7 @@
       "mode": "Basket Brawl",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000391,
@@ -5422,7 +5479,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000455,
@@ -5430,7 +5487,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000456,
@@ -5686,7 +5743,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000501,
@@ -5718,7 +5775,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000505,
@@ -6462,7 +6519,7 @@
       "mode": "Basket Brawl",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000598,
@@ -6470,7 +6527,7 @@
       "mode": "Basket Brawl",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000599,
@@ -6478,7 +6535,7 @@
       "mode": "Basket Brawl",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000600,
@@ -6486,7 +6543,7 @@
       "mode": "Basket Brawl",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000601,
@@ -6494,7 +6551,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000602,
@@ -6502,7 +6559,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000603,
@@ -6510,7 +6567,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000604,
@@ -6518,7 +6575,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000605,
@@ -6526,7 +6583,7 @@
       "mode": "Volley Brawl",
       "environment": "Bbarenavolley",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000606,
@@ -6758,7 +6815,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000636,
@@ -7286,7 +7343,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000705,
@@ -8406,7 +8463,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000846,
@@ -8518,7 +8575,7 @@
       "mode": "Brawl Ball 2v2",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000861,
@@ -8566,7 +8623,7 @@
       "mode": "Basket Brawl 2v2",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000867,
@@ -8574,7 +8631,7 @@
       "mode": "Basket Brawl 2v2",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000868,
@@ -8606,7 +8663,7 @@
       "mode": "Brawl Ball 2v2",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000872,
@@ -8710,7 +8767,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000885,
@@ -8718,7 +8775,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000886,
@@ -8758,7 +8815,7 @@
       "mode": "Brawl Ball 2v2",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000891,
@@ -8790,7 +8847,7 @@
       "mode": "Basket Brawl 2v2",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000895,
@@ -8798,7 +8855,7 @@
       "mode": "Basket Brawl 2v2",
       "environment": "Rooftop",
       "environmentHash": "event_basketball_banner",
-      "assetId": null
+      "assetId": 58041
     },
     {
       "id": 15000896,
@@ -9062,7 +9119,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15000929,
@@ -9758,7 +9815,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001021,
@@ -9766,7 +9823,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001022,
@@ -10030,7 +10087,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001055,
@@ -10342,7 +10399,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001094,
@@ -10350,7 +10407,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001095,
@@ -10910,7 +10967,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001168,
@@ -11206,7 +11263,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001205,
@@ -11214,7 +11271,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001206,
@@ -11406,7 +11463,7 @@
       "mode": "Super Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001231,
@@ -11430,7 +11487,7 @@
       "mode": "Super Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001234,
@@ -11462,7 +11519,7 @@
       "mode": "Super Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001238,
@@ -11470,7 +11527,7 @@
       "mode": "Super Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001239,
@@ -11502,7 +11559,7 @@
       "mode": "Super Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001244,
@@ -11718,7 +11775,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001271,
@@ -11726,7 +11783,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001272,
@@ -12022,7 +12079,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001312,
@@ -12030,7 +12087,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001313,
@@ -12150,7 +12207,7 @@
       "mode": "Super Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001328,
@@ -12174,7 +12231,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001331,
@@ -12182,7 +12239,7 @@
       "mode": "Brawl Ball",
       "environment": "Bbarena",
       "environmentHash": "event_brawlball_arena_banner",
-      "assetId": null
+      "assetId": 58071
     },
     {
       "id": 15001332,

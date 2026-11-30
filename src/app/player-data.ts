@@ -7,6 +7,7 @@ export type PlayerBrawler = {
   highestTrophies: number;
   gadgets: { id: number; name: string }[];
   starPowers: { id: number; name: string }[];
+  hyperCharges?: { id: number; name: string }[];
   gears?: { id: number; name: string; level?: number }[];
 };
 

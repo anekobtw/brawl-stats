@@ -10,7 +10,7 @@ export default function RankedBadge({ tier }: { tier?: number }) {
   const division = tier === 19 ? "" : ["I", "II", "III"][(tier - 1) % 3];
   const label = `${league[0].toUpperCase()}${league.slice(1)}${division ? ` ${division}` : ""}`;
   return <span aria-label={label} title={label} className="inline-flex min-w-9 flex-col items-center">
-    <Image src={`/fankit/ranks/icon_ranked_${league}.png`} alt="" width={32} height={24} className="h-6 w-8 object-contain" />
+    <Image src={`/ranks/icon_ranked_${league}.png`} alt="" width={32} height={24} className="h-6 w-8 object-contain" />
     {division && <span className="text-[10px] leading-3 text-blue">{division}</span>}
   </span>;
 }

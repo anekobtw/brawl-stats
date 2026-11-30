@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import mapAssets from "../../public/fankit/maps/catalog.json";
+import mapAssets from "../../public/maps/catalog.json";
 
 type MapEvent = { id?: number; map?: string; mode?: string };
 type MapArtwork = (typeof mapAssets.assets)[number];

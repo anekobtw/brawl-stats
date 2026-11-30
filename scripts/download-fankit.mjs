@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const origin = "https://fankit.supercell.com";
 const source = `${origin}/d/YvtsWV4pUQVm/game-assets`;
-const root = fileURLToPath(new URL("../public/fankit/", import.meta.url));
+const root = fileURLToPath(new URL("../public/", import.meta.url));
 const rosterSource = "https://api.brawlstars.com/v1/brawlers";
 const preservedPortraits = new Map([
   ["shelly", 104697], ["colt", 90356], ["jessie", 48346], ["spike", 48350],
@@ -115,7 +115,14 @@ try {
   if (error.code !== "ENOENT") throw error;
 }
 const cached = new Map((previous?.assets || []).map((asset) => [asset.id, asset]));
-const localIcons = await readdir(`${root}player-icons`);
+const downloadedIconFilenames = new Set([...cached.values()]
+  .filter((asset) => asset.category === "Player Icons" && typeof asset.id === "number")
+  .map((asset) => asset.path.split("/").at(-1)));
+const localIcons = [...new Set([
+  ...(await readdir(`${root}player-icons`)).filter((filename) => !downloadedIconFilenames.has(filename)),
+  ...[...cached.values()].filter((asset) => asset.category === "Player Icons" && asset.source === "user-supplied FanKit archive")
+    .map((asset) => asset.id.slice("archive:".length)),
+])];
 const importedIconKeys = new Set(localIcons.filter((filename) => /\.(png|webp|jpe?g)$/i.test(filename)).map(localIconKey));
 const selected = [
   ...portraits.assets.filter((asset) => asset.is_image).map((asset) => ({ asset, category: "Brawler Portraits", brawler: portraitName(asset) })),
@@ -134,11 +141,16 @@ selected.push({ asset: spikeAsset, category: "Skins", brawler: "Spike" });
 async function download(selection) {
   const { asset, category, brawler } = selection;
   if (asset.download_status !== "Available") throw new Error(`Download status: ${asset.download_status}`);
-  const directory = `${slug(category)}/${slug(brawler || asset.title)}`;
-  const filename = `${asset.id}--${asset.title.replace(/[^a-zA-Z0-9._-]+/g, "-")}.${asset.ext}`;
+  const directory = category === "Player Icons" || category === "Brawler Portraits"
+    ? slug(category) : `${slug(category)}/${slug(brawler || asset.title)}`;
+  const filename = category === "Brawler Portraits" || category === "Player Icons"
+    ? (cached.get(asset.id)?.path.split("/").at(-1) || (category === "Brawler Portraits"
+      ? `${asset.title.replace(/[/\\]/g, "-")}.${asset.ext}`
+      : `${asset.id}--${asset.title.replace(/[^a-zA-Z0-9._-]+/g, "-")}.${asset.ext}`))
+    : `${asset.id}--${asset.title.replace(/[^a-zA-Z0-9._-]+/g, "-")}.${asset.ext}`;
   const path = `${directory}/${filename}`;
   const destination = `${root}${path}`;
-  const localUrl = `/fankit/${path}`;
+  const localUrl = `/${path}`;
   const existing = cached.get(asset.id);
   if (existing?.path === localUrl) {
     try {
@@ -206,8 +218,7 @@ for (const brawler of roster) {
   if (portrait) manifest.brawlers[brawler.id] = portrait.path;
   else manifest.unmappedBrawlers.push(brawler);
 }
-// User-supplied FanKit ZIP exports keep their original filenames, including
-// duplicate-name variants. Import every original, never replace it with a CDN copy.
+// Preserve archive identities even when byte-identical artwork shares a file.
 function localIconKey(filename) {
   return filename.toLowerCase().replace(/\.(png|webp|jpe?g)$/i, "")
     .replace(/ \(\d+\)$/, "").replace(/^profile_icon_/, "player_icon_").replace(/\s+/g, "_");
@@ -219,7 +230,7 @@ async function importedAsset(filename, category, brawler, path) {
     bytes += chunk.length;
     hash.update(chunk);
   }
-  return { id: `archive:${filename}`, title: filename.replace(/\.[^.]+$/, ""), category, brawler, path: `/fankit/${path}`, bytes, sha256: hash.digest("hex"), source: "user-supplied FanKit archive" };
+  return { id: `archive:${filename}`, title: filename.replace(/\.[^.]+$/, ""), category, brawler, path: `/${path}`, bytes, sha256: hash.digest("hex"), source: "user-supplied FanKit archive" };
 }
 for (const filename of localIcons.sort((a, b) => {
   // Process duplicate variants first so the unsuffixed original wins the ID lookup.
@@ -228,7 +239,8 @@ for (const filename of localIcons.sort((a, b) => {
   if (!/\.(png|webp|jpe?g)$/i.test(filename)) continue;
   const name = key(localIconKey(filename).replace(/^player_icon_/, ""));
   const brawler = rosterNames.find((entry) => name.startsWith(entry.key))?.name || null;
-  const asset = await importedAsset(filename, "Player Icons", brawler, `player-icons/${filename}`);
+  const path = cached.get(`archive:${filename}`)?.path.replace(/^\//, "") || `player-icons/${filename}`;
+  const asset = await importedAsset(filename, "Player Icons", brawler, path);
   asset.sourceAssetIds = icons.assets.filter((entry) => localIconKey(`${entry.title}.${entry.ext}`) === localIconKey(filename)).map((entry) => entry.id);
   manifest.assets.push(asset);
 }
@@ -257,12 +269,12 @@ manifest.catalogs["Player Icons"].missingOriginals = icons.assets.filter((asset)
 manifest.catalogs["Player Icons"].misclassifiedIllustrations = [{ id: 95477, title: "kaze_default_001", actualCategory: "Skins" }];
 manifest.spikeModel = manifest.assets.find((asset) => asset.id === 58835)?.path || "";
 manifest.totals = {
-  files: manifest.assets.length,
-  bytes: manifest.assets.reduce((sum, asset) => sum + asset.bytes, 0),
+  files: new Set(manifest.assets.map((asset) => asset.path)).size,
+  bytes: [...new Map(manifest.assets.map((asset) => [asset.path, asset.bytes])).values()].reduce((sum, bytes) => sum + bytes, 0),
   mappedBrawlers: Object.keys(manifest.brawlers).length,
   mappedPlayerIcons: Object.keys(manifest.playerIcons).length,
   categories: Object.fromEntries(["Brawler Portraits", "Player Icons", "Skins"].map((category) =>
-    [category, manifest.assets.filter((asset) => asset.category === category).length])),
+    [category, new Set(manifest.assets.filter((asset) => asset.category === category).map((asset) => asset.path)).size])),
 };
 await writeFile(`${root}manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(JSON.stringify({ ...manifest.totals, unavailable: manifest.unavailable, unmappedBrawlers: manifest.unmappedBrawlers, unmappedPlayerIconAssets: manifest.unmappedPlayerIconAssets.length }));

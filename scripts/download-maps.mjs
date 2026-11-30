@@ -11,7 +11,7 @@ import { promisify } from "node:util";
 const origin = "https://fankit.supercell.com";
 const source = `${origin}/d/YvtsWV4pUQVm/game-assets`;
 const category = "Maps & Banners";
-const root = fileURLToPath(new URL("../public/fankit/maps/", import.meta.url));
+const root = fileURLToPath(new URL("../public/maps/", import.meta.url));
 const metadataSource = "https://api.brawlapi.com/v1/maps";
 const archivePath = process.argv[2] ? resolve(process.argv[2]) : undefined;
 const headers = { "content-type": "application/json", origin, referer: source, "sec-fetch-site": "same-origin" };
@@ -73,7 +73,7 @@ async function download(asset) {
   const kind = classification(asset.title);
   const path = `${kind}/${asset.id}--${slug(asset.title)}.${asset.ext}`;
   const destination = `${root}${path}`;
-  const localPath = `/fankit/maps/${path}`;
+  const localPath = `/maps/${path}`;
   const existing = cached.get(asset.id);
   if (!archivePath && existing?.path === localPath) {
     try {
@@ -130,9 +130,9 @@ for (const asset of downloaded) {
   if (asset.format !== "psd") continue;
   const previewPath = `previews/${asset.id}.png`;
   await mkdir(`${root}previews`, { recursive: true });
-  await promisify(execFile)("magick", [`${root}${asset.path.replace("/fankit/maps/", "")}[0]`, "-strip", `${root}${previewPath}`]);
+  await promisify(execFile)("magick", [`${root}${asset.path.replace("/maps/", "")}[0]`, "-strip", `${root}${previewPath}`]);
   const previewBytes = await readFile(`${root}${previewPath}`);
-  asset.renderPath = `/fankit/maps/${previewPath}`;
+  asset.renderPath = `/maps/${previewPath}`;
   asset.preview = { path: asset.renderPath, derivedFrom: asset.path, transformation: "ImageMagick: embedded merged PSD image [0], metadata stripped; no redrawing", bytes: previewBytes.length, sha256: createHash("sha256").update(previewBytes).digest("hex") };
 }
 

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import fanAssets from "../../public/fankit/manifest.json";
+import fanAssets from "../../public/manifest.json";
 import type { Player } from "./player-data";
 
 export default function ProfileAvatar({ player, size = 40 }: { player: Pick<Player, "name" | "icon">; size?: number }) {

@@ -7,7 +7,7 @@ import LiveDashboard from "./live-dashboard";
 import type { PlayerData } from "./player-data";
 import ProfileAvatar from "./profile-avatar";
 import PlayerNameSearch from "./player-name-search";
-import victoryAssets from "../../public/fankit/victories/manifest.json";
+import victoryAssets from "../../public/victories/manifest.json";
 import RankedBadge from "./ranked-badge";
 
 type IconName =
@@ -110,12 +110,8 @@ export default function Home() {
   const [lookupError, setLookupError] = useState("");
   const [loadingPlayer, setLoadingPlayer] = useState(true);
 
-  const loadPlayer = useCallback(async (tag: string, signal?: AbortSignal) => {
-    setLoadingPlayer(true);
-    setLookupError("");
-    setRequestedTag(tag);
-    try {
-      const response = await fetch(`/api/player?tag=${encodeURIComponent(tag.trim())}`, { cache: "no-store", signal });
+  const fetchPlayer = useCallback((tag: string, signal?: AbortSignal) => {
+    return fetch(`/api/player?tag=${encodeURIComponent(tag.trim())}`, { cache: "no-store", signal }).then(async (response) => {
       const result = await response.json();
       if (signal?.aborted) return;
       if (!response.ok) {
@@ -125,20 +121,27 @@ export default function Home() {
       setLiveData(result as PlayerData);
       setProfileOpen(false);
       setActive("Overview");
-    } catch {
+    }).catch(() => {
       if (!signal?.aborted) {
         setLookupError("The player lookup could not be reached. Check your connection and try again.");
       }
-    } finally {
+    }).finally(() => {
       if (!signal?.aborted) setLoadingPlayer(false);
-    }
+    });
   }, []);
+
+  function loadPlayer(tag: string) {
+    setLoadingPlayer(true);
+    setLookupError("");
+    setRequestedTag(tag);
+    return fetchPlayer(tag);
+  }
 
   useEffect(() => {
     const controller = new AbortController();
-    void loadPlayer(defaultPlayerTag, controller.signal);
+    void fetchPlayer(defaultPlayerTag, controller.signal);
     return () => controller.abort();
-  }, [loadPlayer]);
+  }, [fetchPlayer]);
 
   return (
     <div className="min-h-screen">

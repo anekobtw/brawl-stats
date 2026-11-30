@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import portraitAssets from "../../public/fankit/portraits/manifest.json";
+import portraitAssets from "../../public/brawler-portraits/manifest.json";
 import gameModeAssets from "../../public/game-modes/manifest.json";
-import starPowerAssets from "../../public/fankit/star-powers/manifest.json";
-import equipmentAssets from "../../public/fankit/equipment/manifest.json";
-import extraGadgets from "../../public/fankit/equipment/extra-gadgets.json";
-import equipmentCatalog from "../../public/fankit/equipment/catalog.json";
+import starPowerAssets from "../../public/equipment/star-powers/manifest.json";
+import equipmentAssets from "../../public/equipment/manifest.json";
+import extraGadgets from "../../public/equipment/extra-gadgets.json";
+import equipmentCatalog from "../../public/equipment/catalog.json";
 import { MapArt } from "./map-art";
 import RankedBadge from "./ranked-badge";
 import {

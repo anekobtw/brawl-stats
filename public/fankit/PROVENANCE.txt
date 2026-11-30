@@ -1,0 +1,31 @@
+Official Brawl Stars artwork from Supercell FanKit
+Source: https://fankit.supercell.com/d/YvtsWV4pUQVm/game-assets
+Policy: https://supercell.com/en/fan-content-policy/
+
+Scope: only artwork used by the dashboard: eight brawler portraits and the
+default Spike character illustration. No other roster portraits, skins,
+animations, archives, or full collection were downloaded.
+
+Organization follows the source's Asset Type metadata, then brawler name:
+  brawler-portraits/{barley,colt,crow,jessie,leon,piper,shelly,spike}/
+  skins/spike/
+Stable filenames include the unique source asset ID to avoid collisions.
+Each original is downloaded through FanKit's "Download original" API,
+without resizing, transcoding, or format substitution.
+
+manifest.json records the source, retrieval time, asset IDs, source titles,
+category, brawler, local URLs, exact byte sizes, and SHA-256 checksums.
+Its brawlers lookup and spikeModel URL are consumed by the website.
+
+Re-download the same selected originals from the repository root:
+  node scripts/download-fankit.mjs
+The script enumerates only the relevant metadata-filtered catalog pages,
+selects the nine explicit IDs, and downloads only those nine originals.
+It needs no Brawl Stars API token. Temporary download/session tokens are
+not written to the manifest. Artwork remains owned by Supercell and is
+subject to Supercell's Fan Content Policy; repository code licensing does
+not grant ownership of these assets.
+
+Downloaded originals: 9
+Total original payload: 3,725,307 bytes
+Categories: Brawler Portraits (8), Skins (1)

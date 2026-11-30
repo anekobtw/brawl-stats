@@ -1,0 +1,98 @@
+{
+  "source": "https://fankit.supercell.com/d/YvtsWV4pUQVm/game-assets",
+  "downloadedAt": "2026-11-30T00:37:02.411Z",
+  "brawlers": {
+    "16000000": "/fankit/brawler-portraits/shelly/104697--Portrait_Shelly.png",
+    "16000001": "/fankit/brawler-portraits/colt/90356--Portrait_Colt.png",
+    "16000003": "/fankit/brawler-portraits/jessie/48346--Portrait_Jessie.png",
+    "16000005": "/fankit/brawler-portraits/spike/48350--Portrait_Spike.png",
+    "16000006": "/fankit/brawler-portraits/barley/48338--Portrait_Barley.png",
+    "16000009": "/fankit/brawler-portraits/piper/48368--Portrait_Piper.png",
+    "16000012": "/fankit/brawler-portraits/crow/48348--Portrait_Crow.png",
+    "16000013": "/fankit/brawler-portraits/leon/48353--Portrait_Leon.png"
+  },
+  "spikeModel": "/fankit/skins/spike/58835--spike_default.png",
+  "assets": [
+    {
+      "id": 104697,
+      "title": "Portrait_Shelly",
+      "category": "Brawler Portraits",
+      "brawler": "Shelly",
+      "path": "/fankit/brawler-portraits/shelly/104697--Portrait_Shelly.png",
+      "bytes": 586786,
+      "sha256": "ab87ec052ae5d2dc1a5fcc209f049bd675bf14a7ffabb52498823189b4e84ae6"
+    },
+    {
+      "id": 90356,
+      "title": "Portrait_Colt",
+      "category": "Brawler Portraits",
+      "brawler": "Colt",
+      "path": "/fankit/brawler-portraits/colt/90356--Portrait_Colt.png",
+      "bytes": 359980,
+      "sha256": "aa7ce1a8b5869495b819b4d54a50d4d8496c45a37ebe55f0da3f68999e835789"
+    },
+    {
+      "id": 48346,
+      "title": "Portrait_Jessie",
+      "category": "Brawler Portraits",
+      "brawler": "Jessie",
+      "path": "/fankit/brawler-portraits/jessie/48346--Portrait_Jessie.png",
+      "bytes": 108592,
+      "sha256": "0fccb619d17a6a6debbc90ef2d54d9be7e09b464f337e775505c624f461e74d2"
+    },
+    {
+      "id": 48350,
+      "title": "Portrait_Spike",
+      "category": "Brawler Portraits",
+      "brawler": "Spike",
+      "path": "/fankit/brawler-portraits/spike/48350--Portrait_Spike.png",
+      "bytes": 108573,
+      "sha256": "47395f9a2f06bbe60263d7ac914b2975cbecb498d129cc1bb592d127402592f7"
+    },
+    {
+      "id": 48338,
+      "title": "Portrait_Barley",
+      "category": "Brawler Portraits",
+      "brawler": "Barley",
+      "path": "/fankit/brawler-portraits/barley/48338--Portrait_Barley.png",
+      "bytes": 147391,
+      "sha256": "f3bc7a083972388ebd7a1db15416fd0cf37ddb173c8d855a3fe5a3ac04faedaa"
+    },
+    {
+      "id": 48368,
+      "title": "Portrait_Piper",
+      "category": "Brawler Portraits",
+      "brawler": "Piper",
+      "path": "/fankit/brawler-portraits/piper/48368--Portrait_Piper.png",
+      "bytes": 145088,
+      "sha256": "907645d056fe8e16c16a2c3cabc2341927a05e9fde2109ef13fd7766049eddd6"
+    },
+    {
+      "id": 48348,
+      "title": "Portrait_Crow",
+      "category": "Brawler Portraits",
+      "brawler": "Crow",
+      "path": "/fankit/brawler-portraits/crow/48348--Portrait_Crow.png",
+      "bytes": 104382,
+      "sha256": "62252f7e770aeca291975da69ee171b2607bc22ebb764fb00a4bc30e2a8ce83d"
+    },
+    {
+      "id": 48353,
+      "title": "Portrait_Leon",
+      "category": "Brawler Portraits",
+      "brawler": "Leon",
+      "path": "/fankit/brawler-portraits/leon/48353--Portrait_Leon.png",
+      "bytes": 92983,
+      "sha256": "4e68ca93dcff225db8a310295124d2722ade1616db6a0beb6a043757850404db"
+    },
+    {
+      "id": 58835,
+      "title": "spike_default",
+      "category": "Skins",
+      "brawler": "Spike",
+      "path": "/fankit/skins/spike/58835--spike_default.png",
+      "bytes": 2071532,
+      "sha256": "3cb772a2b9978b7c412f5dcd24b050e9c25a0b3b724446a06740ab39df247a59"
+    }
+  ]
+}

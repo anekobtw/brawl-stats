@@ -9,3 +9,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 - Never update @README.md unless explicitely asked to do so
+- Never test the code, it should be done manually by the developer

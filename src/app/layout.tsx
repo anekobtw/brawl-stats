@@ -16,7 +16,8 @@ const nougat = localFont({
 
 export const metadata: Metadata = {
   title: "Brawl Stats — Your next level",
-  description: "Your Brawl Stars account, at a glance. Explore progression, brawler insights, and your next best upgrade.",
+  description:
+    "Your Brawl Stars account, at a glance. Explore progression, brawler insights, and your next best upgrade.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -25,7 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${nougat.variable} min-h-full antialiased`}
     >
-      <body className="min-h-screen bg-background font-sans text-foreground">{children}</body>
+      <body className="min-h-screen bg-background font-sans text-foreground">
+        {children}
+      </body>
     </html>
   );
 }

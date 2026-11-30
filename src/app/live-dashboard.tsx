@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import fanAssets from "../../public/fankit/manifest.json";
+import { MapArt } from "./map-art";
 import {
   battleBrawlers,
   battleDate,
@@ -100,7 +101,7 @@ export default function LiveDashboard({ data, active, onNavigate }: {
 
     {(active === "Overview" || active === "Brawlers") && <section className={`${panel} overflow-hidden`}>
       <div className="flex items-center justify-between gap-3 p-5">
-        <h2 className="text-sm font-semibold">Your brawlers <span className="ml-2 text-[10px] text-muted">{active === "Overview" ? "Top 4" : `${roster.length} matching / ${player.brawlers.length} owned`}</span></h2>
+        <h2 className="text-sm font-semibold">Your brawlers <span className="ml-2 text-[10px] text-muted">{active === "Overview" ? "Top 10" : `${roster.length} matching / ${player.brawlers.length} owned`}</span></h2>
         <button className="text-xs text-accent" onClick={() => onNavigate(active === "Overview" ? "Brawlers" : "Overview")}>{active === "Overview" ? "View all →" : "Back to overview"}</button>
       </div>
       <div className="flex flex-wrap gap-2 px-5 pb-4">
@@ -108,9 +109,21 @@ export default function LiveDashboard({ data, active, onNavigate }: {
         <select aria-label="Filter brawlers" value={filter} onChange={(event) => setFilter(event.target.value)} className="rounded-lg border border-border bg-surface px-2 py-2 text-xs text-muted">{["All power levels", "Below Power 11", "Power 11"].map((value) => <option key={value}>{value}</option>)}</select>
         <select aria-label="Sort brawlers" value={sort} onChange={(event) => setSort(event.target.value)} className="rounded-lg border border-border bg-surface px-2 py-2 text-xs text-muted">{["Trophies", "Power level", "Recent win rate"].map((value) => <option key={value}>{value}</option>)}</select>
       </div>
-      <div className="grid grid-cols-[1fr_60px_45px_65px] gap-2 bg-raised/40 px-5 py-3 text-[9px] text-muted"><span>BRAWLER</span><span>TROPHIES</span><span>POWER</span><span>RECENT WIN %</span></div>
-      {roster.slice(0, active === "Overview" ? 4 : undefined).map(({ brawler: b, rate, count }) => <button key={b.id} onClick={() => setSelected(b)} className="grid w-full grid-cols-[1fr_60px_45px_65px] items-center gap-2 border-t border-border px-5 py-3 text-left hover:bg-raised/50">
-        <span className="flex min-w-0 items-center gap-3"><PlayerPortrait brawler={b} size={32} /><span className="truncate text-[11px] font-semibold">{b.name}</span></span><span className="text-[11px]">{b.trophies}</span><span className="text-[11px] text-purple">{b.power}</span><span className="text-[10px] text-success" title={`${count} recent battles with a result`}>{rate === null ? "—" : `${rate.toFixed(1)}%`}</span>
+      {roster.length > 0 && <div aria-label={`Top three brawlers by ${sort.toLowerCase()}`} className="grid grid-cols-3 items-end gap-2 px-3 pt-3 pb-5 sm:gap-4 sm:px-5">
+        {roster.slice(0, 3).map(({ brawler: b, rate }, index) => <button key={b.id} onClick={() => setSelected(b)} aria-label={`Rank ${index + 1}: ${b.name}, ${b.trophies} trophies, Power ${b.power}`} className={`group min-w-0 overflow-hidden rounded-xl border text-center transition hover:-translate-y-1 ${index === 0 ? "order-2 border-accent/50 bg-linear-to-b from-accent/10 to-raised/30" : index === 1 ? "order-1 border-blue/25 bg-linear-to-b from-blue/5 to-raised/30" : "order-3 border-purple/25 bg-linear-to-b from-purple/5 to-raised/30"}`}>
+          <div className={`flex flex-col items-center px-2 pb-3 ${index === 0 ? "pt-5" : "pt-4"}`}>
+            <span className={`mb-3 text-[9px] font-bold tracking-[.18em] ${index === 0 ? "text-accent" : index === 1 ? "text-blue" : "text-purple"}`}>{index === 0 ? "TOP BRAWLER" : `RANK 0${index + 1}`}</span>
+            <div className={`rounded-2xl border p-1.5 shadow-lg transition group-hover:scale-105 ${index === 0 ? "border-accent/60 bg-accent/10" : "border-border bg-surface"}`}><PlayerPortrait brawler={b} size={index === 0 ? 88 : 64} /></div>
+            <span className="mt-3 block w-full truncate font-display text-base sm:text-xl">{b.name}</span>
+            <span className="mt-1 text-sm font-bold text-accent sm:text-lg">{b.trophies.toLocaleString()} <span className="text-[9px] font-normal text-muted">trophies</span></span>
+            <span className="mt-1 text-[9px] text-muted">Power {b.power}{rate !== null ? ` · ${rate.toFixed(1)}% wins` : ""}</span>
+          </div>
+          <div className={`flex items-center justify-center border-t font-display ${index === 0 ? "h-14 border-accent/25 bg-accent/10 text-3xl text-accent" : index === 1 ? "h-9 border-blue/15 bg-blue/5 text-xl text-blue" : "h-7 border-purple/15 bg-purple/5 text-lg text-purple"}`}>{index + 1}</div>
+        </button>)}
+      </div>}
+      {roster.length > 3 && <div className="grid grid-cols-[24px_1fr_60px_45px_65px] gap-2 bg-raised/40 px-3 py-3 text-[8px] text-muted sm:px-5 sm:text-[9px]"><span>RANK</span><span>BRAWLER</span><span>TROPHIES</span><span>POWER</span><span>RECENT WIN %</span></div>}
+      {roster.slice(3, active === "Overview" ? 10 : undefined).map(({ brawler: b, rate, count }, index) => <button key={b.id} onClick={() => setSelected(b)} aria-label={`Rank ${index + 4}: ${b.name}, ${b.trophies} trophies, Power ${b.power}`} className="grid w-full grid-cols-[24px_1fr_60px_45px_65px] items-center gap-2 border-t border-border px-3 py-3 text-left hover:bg-raised/50 sm:px-5">
+        <span className="font-display text-base text-muted">{String(index + 4).padStart(2, "0")}</span><span className="flex min-w-0 items-center gap-3"><PlayerPortrait brawler={b} size={32} /><span className="truncate text-[11px] font-semibold">{b.name}</span></span><span className="text-[11px]">{b.trophies.toLocaleString()}</span><span className="text-[11px] text-purple">{b.power}</span><span className="text-[10px] text-success" title={`${count} recent battles with a result`}>{rate === null ? "—" : `${rate.toFixed(1)}%`}</span>
       </button>)}
       {!roster.length && <p className="p-8 text-center text-xs text-muted">No brawlers match your search.</p>}
       <p className="border-t border-border p-4 text-[10px] leading-5 text-muted">Recent win rate uses only returned battles with victory, defeat or draw results; draws count as non-wins. Ranked placements without results are excluded. A dash means no result-bearing battles, not a 0% win rate.</p>
@@ -123,24 +136,41 @@ export default function LiveDashboard({ data, active, onNavigate }: {
         {performance.filter((entry) => entry.played > 0).sort((a, b) => b.played - a.played).map(({ brawler, played, rate, count }) => <div key={brawler.id} className="flex items-center gap-3 rounded-lg bg-raised/50 p-3"><PlayerPortrait brawler={brawler} size={32} /><span className="flex-1 text-xs">{brawler.name}<span className="mt-1 block text-[10px] text-muted">{played} appearances · {count} with results</span></span><span className="text-xs text-success">{rate === null ? "No result" : `${rate.toFixed(1)}% wins`}</span></div>)}
       </div>}
       {!battles.length && <p className="mt-4 text-xs text-muted">{data.battlelogWarning ? "Battle insights are unavailable while the battle log cannot be loaded." : "No recent battles were returned for this player. Play a match and look up the player again to refresh."}</p>}
-      <div className="mt-5 divide-y divide-border">
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {battles.slice(0, active === "Overview" ? 5 : undefined).map((item, index) => {
           const owned = battleBrawlers(item, player.tag);
           const date = battleDate(item.battleTime);
-          return <div key={`${item.battleTime}-${index}`} className="flex flex-wrap items-center justify-between gap-3 py-3">
-            <div className="min-w-0"><div className="text-xs font-semibold">{modeName(item.event.mode ?? item.battle.mode)} · {item.event.map ?? "Map not provided"}</div><p className="mt-1 text-[10px] text-muted">{owned.map((b) => b.name).join(", ") || "Brawler not provided"} · {date ? <time dateTime={date.toISOString()}>{date.toLocaleString()}</time> : "Time not provided"} · {item.battle.type ?? "Battle type not provided"}</p></div>
-            <span className={`text-xs ${item.battle.result === "victory" ? "text-success" : "text-muted"}`}>{item.battle.result ?? (typeof item.battle.rank === "number" ? `Placement #${item.battle.rank}` : "Result not provided")}{typeof item.battle.trophyChange === "number" ? ` · ${item.battle.trophyChange > 0 ? "+" : ""}${item.battle.trophyChange} trophies` : ""}</span>
-          </div>;
+          const mode = item.event.mode ?? item.battle.mode;
+          const outcome = item.battle.result ?? (typeof item.battle.rank === "number" ? `Placement #${item.battle.rank}` : "No result");
+          const outcomeStyle = item.battle.result === "victory" ? "border-success/30 bg-success/15 text-success" : item.battle.result === "defeat" ? "border-danger/30 bg-danger/15 text-danger" : "border-border bg-raised text-muted";
+          return <article key={`${item.battleTime}-${index}`} className="overflow-hidden rounded-xl border border-border bg-background/40">
+            <div className="relative overflow-hidden border-b border-border">
+              <MapArt event={{ ...item.event, mode }} className="h-36 w-full sm:h-40" />
+              <span className={`absolute top-3 right-3 rounded-md border px-2.5 py-1 text-[10px] font-bold capitalize shadow-lg backdrop-blur-md ${outcomeStyle}`}>{outcome}</span>
+            </div>
+            <div className="p-4">
+              <div className="text-[9px] font-bold uppercase tracking-[.15em] text-purple">{modeName(mode)}</div>
+              <h3 className="mt-1.5 truncate font-display text-xl">{item.event.map ?? "Map not provided"}</h3>
+              <div className="mt-3 flex min-w-0 items-center gap-2">
+                <div className="flex shrink-0 -space-x-1">{owned.map((b) => <span key={b.id} className="rounded-lg border-2 border-surface"><PlayerPortrait brawler={b} size={26} /></span>)}</div>
+                <span className="truncate text-[10px] text-muted">{owned.map((b) => b.name).join(", ") || "Brawler not provided"}</span>
+              </div>
+              <div className="mt-4 flex items-end justify-between gap-2 border-t border-border pt-3">
+                <div className="min-w-0 text-[9px] leading-5 text-muted"><div className="truncate">{item.battle.type ?? "Battle type not provided"}</div>{date ? <time dateTime={date.toISOString()}>{date.toLocaleString()}</time> : "Time not provided"}</div>
+                {typeof item.battle.trophyChange === "number" && <div className={`shrink-0 text-right font-display text-xl ${item.battle.trophyChange > 0 ? "text-success" : item.battle.trophyChange < 0 ? "text-danger" : "text-muted"}`}>{item.battle.trophyChange > 0 ? "+" : ""}{item.battle.trophyChange}<span className="mt-0.5 block font-sans text-[8px] text-muted">TROPHIES</span></div>}
+              </div>
+            </div>
+          </article>;
         })}
       </div>
       {active === "Overview" && battles.length > 5 && <button className="mt-4 text-xs text-accent" onClick={() => onNavigate("Battle insights")}>View all recent battles →</button>}
-      <p className="mt-4 text-[10px] leading-5 text-muted">Small recent samples are not an all-time win rate or a reliable upgrade recommendation. In multi-brawler battles the match result is attributed to each reported brawler.</p>
+      <p className="mt-4 text-[10px] leading-5 text-muted">Recent samples are not all-time win rates. In multi-brawler battles the result is attributed to each reported brawler. Artwork shows the map environment, not its playable layout.</p>
     </section>}
 
     {active === "Events & maps" && <section className={`${panel} p-5`}>
       <h2 className="text-sm font-semibold">Maps in your recent battles</h2>
       <p className="mt-2 mb-4 text-xs leading-6 text-muted">Observed in this player’s battle log, not the current event rotation. No recommended picks or map win rates are inferred.</p>
-      {latestMaps.map((item, index) => <div key={index} className="border-t border-border py-4"><h3 className="text-xs font-semibold">{modeName(item.event.mode ?? item.battle.mode)}</h3><p className="mt-2 text-xs text-muted">{item.event.map ?? "Map not provided"}</p></div>)}
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{latestMaps.map((item) => <article key={`${item.event.id}-${item.event.map}`} className="overflow-hidden rounded-xl border border-border bg-background/40"><MapArt event={{ ...item.event, mode: item.event.mode ?? item.battle.mode }} className="h-44 w-full" /><div className="p-4"><div className="text-[9px] font-bold uppercase tracking-[.15em] text-purple">{modeName(item.event.mode ?? item.battle.mode)}</div><h3 className="mt-2 font-display text-xl">{item.event.map ?? "Map not provided"}</h3><p className="mt-3 text-[10px] text-muted">Observed in your recent battles · Environment artwork</p></div></article>)}</div>
       {!latestMaps.length && <p className="text-xs text-muted">No map data is available in the returned battle log.</p>}
     </section>}
 

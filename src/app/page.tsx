@@ -274,31 +274,14 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-7">
-                  <div className="hidden text-right sm:block">
-                    <div className="text-[10px] text-muted">Personal best</div>
-                    <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold">
-                      <Icon name="trophy" className="size-4 text-accent" />
-                      {liveData.player.highestTrophies.toLocaleString()}
-                    </div>
-                  </div>
-                  <div className="h-9 w-px bg-border" />
-                  <button onClick={() => setProfileOpen(true)} className="rounded-lg border border-border bg-raised px-3.5 py-2.5 text-[11px] font-semibold hover:border-muted">
-                    Switch player <span className="ml-2 text-muted">⇄</span>
-                  </button>
-                </div>
+                <button onClick={() => setProfileOpen(true)} className="rounded-lg border border-border bg-raised px-3.5 py-2.5 text-[11px] font-semibold hover:border-muted">
+                  Switch player <span className="ml-2 text-muted">⇄</span>
+                </button>
               </section>
               <LiveDashboard key={liveData.fetchedAt} data={liveData} active={active} onNavigate={setActive} />
             </>
           )}
 
-          <footer className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-[9px] text-muted">
-            <span>Built for the grind. Made for the brawlers.</span>
-            <span>
-              Unofficial fan content · Not endorsed by Supercell.{" "}
-              <a href="https://supercell.com/en/fan-content-policy/" target="_blank" rel="noreferrer" className="ml-1 underline underline-offset-2 hover:text-foreground">Fan Content Policy ↗</a>
-            </span>
-          </footer>
         </main>
       </div>
 

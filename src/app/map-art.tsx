@@ -57,7 +57,6 @@ export function MapArt({ event, className = "" }: { event: MapEvent; className?:
   const source = artwork?.renderPath;
   const visible = source && failedSource !== source;
   const color = modeColors[normalize(event.mode ?? "")] ?? "#8cb9cf";
-  const artworkLabel = artwork?.scope === "environment" ? "Environment artwork" : artwork?.scope === "mode" ? "Game-mode artwork" : "Brawl Stars artwork";
 
   return <div className={`relative isolate min-h-24 overflow-hidden bg-[#111b24] ${className}`}>
     <div aria-hidden="true" className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 20% 0%, ${color}35, transparent 70%), linear-gradient(135deg, #17232b, #0c131b)` }} />
@@ -75,9 +74,5 @@ export function MapArt({ event, className = "" }: { event: MapEvent; className?:
       </span>
     </div>}
     <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
-    <div className="absolute inset-x-3 bottom-3 flex items-center gap-2 text-[9px] font-medium tracking-wide text-white/90">
-      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: color }} />
-      {visible ? `${artworkLabel} · not map layout` : "Artwork unavailable"}
-    </div>
   </div>;
 }
